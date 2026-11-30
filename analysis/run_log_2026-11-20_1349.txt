@@ -1,0 +1,18 @@
+=== 02_final_basin_set Fri Nov 20 13:49:10 MST 2026 ===
+[NbConvertApp] Converting notebook 02_final_basin_set.ipynb to notebook
+/Users/milliespencer/miniconda3/envs/oggm_cr2_env/lib/python3.11/site-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+[NbConvertApp] Writing 149310 bytes to 02_final_basin_set.ipynb
+=== 03_glacier_streamflow_fraction Fri Nov 20 13:51:25 MST 2026 ===
+[NbConvertApp] Converting notebook 03_glacier_streamflow_fraction.ipynb to notebook
+[NbConvertApp] Writing 4417406 bytes to 03_glacier_streamflow_fraction.ipynb
+=== 04_regression_analysis Fri Nov 20 13:55:45 MST 2026 ===
+[NbConvertApp] Converting notebook 04_regression_analysis.ipynb to notebook
+[NbConvertApp] Writing 1234097 bytes to 04_regression_analysis.ipynb
+=== 05_megadrought_analysis Fri Nov 20 13:57:57 MST 2026 ===
+[NbConvertApp] Converting notebook 05_megadrought_analysis.ipynb to notebook
+[NbConvertApp] Writing 1395345 bytes to 05_megadrought_analysis.ipynb
+=== 06_key_findings_summary Fri Nov 20 13:59:09 MST 2026 ===
+[NbConvertApp] Converting notebook 06_key_findings_summary.ipynb to notebook
+[NbConvertApp] Writing 5925893 bytes to 06_key_findings_summary.ipynb
+=== finished Fri Nov 20 14:00:11 MST 2026 ===
