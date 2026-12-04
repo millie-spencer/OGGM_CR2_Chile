@@ -1,0 +1,16 @@
+=== 02_final_basin_set Tue Dec  1 09:01:40 MST 2026 ===
+[NbConvertApp] Converting notebook 02_final_basin_set.ipynb to notebook
+[NbConvertApp] Writing 312485 bytes to 02_final_basin_set.ipynb
+=== 03_glacier_streamflow_fraction Tue Dec  1 09:03:49 MST 2026 ===
+[NbConvertApp] Converting notebook 03_glacier_streamflow_fraction.ipynb to notebook
+[NbConvertApp] Writing 5346324 bytes to 03_glacier_streamflow_fraction.ipynb
+=== 04_regression_analysis Tue Dec  1 09:08:36 MST 2026 ===
+[NbConvertApp] Converting notebook 04_regression_analysis.ipynb to notebook
+[NbConvertApp] Writing 1257537 bytes to 04_regression_analysis.ipynb
+=== 05_megadrought_analysis Tue Dec  1 09:11:18 MST 2026 ===
+[NbConvertApp] Converting notebook 05_megadrought_analysis.ipynb to notebook
+[NbConvertApp] Writing 1402075 bytes to 05_megadrought_analysis.ipynb
+=== 06_key_findings_summary Tue Dec  1 09:12:34 MST 2026 ===
+[NbConvertApp] Converting notebook 06_key_findings_summary.ipynb to notebook
+[NbConvertApp] Writing 5939379 bytes to 06_key_findings_summary.ipynb
+=== finished Tue Dec  1 09:13:36 MST 2026 ===

@@ -1,0 +1,304 @@
+--- cell 0 ---
+# 06. Key Findings Summary: Glacier Evolution, Streamflow Contribution, and Drought
+
+Merged from `07_key_findings` and `agu_runthrough`. Runs on one basin set: the final basins from `02_final_basin_set.ipynb`, with results from `03_glacier_streamflow_fraction.ipynb` (run both first).
+
+Key questions:
+1. How are glaciers evolving 2000-2019 (MB timeseries for all glaciers, by region)?
+2. Using MB timeseries and historic streamflow data, how much are glaciers contributing to streamflow (full timeseries, peak ablation, pre- vs. post-2010 megadrought impact)?
+3. How is the relative importance of glaciers changing through time and with drought?
+
+**What was merged and what was dropped**
+- Kept from the old 07: everything in Sections 0 to 3, the Chow test, the peak-water check, the regression (3d) and the export for Alexis.
+- Taken from the AGU notebook: the peak absolute melt month cell and the two extra Section 2 maps (3-panel and megadrought).
+- Fractions for pre- vs post-2010 periods and the Q-decline vs melt-change split (Sections 2c and 3c) use the mean of yearly ratios, matching Sections 2a and 3a. The AGU notebook used the ratio of pooled sums, which understates drought-year spikes and overstates the Q-decline share.
+- Removed because they only existed to compare basin sets or chase problems in the old sets: loading three basin sets, duplicate-basin detection, grouped/leaf/major maps, and the checks on the 9 flagged basins and the WA1 ERA5 February anomaly. Open checks that still apply are in the last section.
+
+**All written findings (the text cells and the SUMMARY) come from the old 143-basin run. Do not cite them until they are rewritten from the new output.**
+
+--- cell 1 ---
+## Cell 0: Setup, paths, data loading
+
+--- cell 3 ---
+## Start with model validation and dataset comparison
+
+--- cell 8 ---
+# SECTION 1 -- Q1: How are glaciers evolving from 2000-2019?
+
+--- cell 12 ---
+## no breakpoint, this is a monotonic trend 
+
+--- cell 14 ---
+Glacier volume declined significantly in every cluster and every climate
+dataset over 2000-2019, with relative losses ranging from ~1.4-1.9% in
+WA5 to 22.4-23.0% in WA2. Unlike annual mass balance (sensitive to
+climate-forcing choice in several clusters), cumulative volume loss
+showed strong agreement across CR2MET, ERA5, and CRU in both magnitude
+and direction -- the relative rate of glacier volume decline is robust,
+largely independent of climate dataset choice.
+
+--- cell 16 ---
+### Interpreting the accumulation/ablation decomposition -- what "less snow" actually means physically
+
+Across most of Chile's glacierized regions (DA2, DA3, WA1, WA2, and
+parts of WA3/WA4/WA6), the median decomposition above shows mass-balance
+decline is primarily **accumulation-driven** (falling snowfall), with
+melt change often small. This should NOT be read as "melt doesn't
+matter" -- the correct physical framing is:
+
+**A glacier's ice only shrinks when melt exceeds new snow input in a
+given year.** If melt stays roughly the same from year to year but
+snowfall declines, the *same amount of melt* now has less fresh snow to
+consume before it starts eating into the glacier's underlying ice
+reserve. In other words: declining accumulation doesn't mean the
+glacier is "safe" from melt -- it means the snow buffer that used to
+absorb that melt is thinner, so the same melt energy converts directly
+to ice loss instead. The glacier shrinks either way; a declining-snow
+regime and an increasing-melt regime just get there through different
+mechanisms.
+
+**DA1 is the clear exception and the more acute case**: there, MB
+decline is 84-99% *ablation*-driven -- melt itself is increasing, not
+just snow declining. That's a genuine warming/melt-rate signal on top of
+the ice-reserve mechanism described above, and it's consistent with
+DA1 also showing the most dramatic streamflow-contribution changes in
+Section 2 below (pending the >100% peak-month fix -- see Cell 0b).
+
+--- cell 18 ---
+"Aliasing" here means the raw cross-correlation was picking up a fake
+lag caused by the fact that both glacier melt and streamflow follow the
+same annual seasonal cycle -- melt peaks in summer, streamflow peaks in
+summer -- so a naive correlation between them can show a spurious
+multi-month "lag" just because shifting one series by a few months still
+lines its seasonal bump up reasonably well with the other series'
+bump from a different year, not because there's a real physical delay.
+The deseasonalizing step subtracts each month's own long-term average
+before correlating, removing that shared seasonal shape and leaving
+only genuine month-to-month covariation. Whenever the deseasonalized
+lag collapses to 0 while the raw lag was large (WA1: 5.5 to 0.0, DA1:
+2.0 to 0.0, DA3: 2.0 to 0.0), that's the signature of aliasing.
+Clusters where the deseasonalized lag stays close to the raw lag (DA2:
+1.5 to 1.0, WA2 through WA6: values staying around 1.0) show a genuine,
+physically real routing delay that survives deseasonalizing.
+
+--- cell 21 ---
+# SECTION 2 -- Q2: Glacier contribution to streamflow (lag-corrected)
+
+--- cell 26 ---
+Nationally, glacier melt contributes ~7-12% of annual streamflow
+depending on climate dataset, rising to ~15-25% in peak ablation season
+(FMA), and higher still in each region's actual peak month. **DA1 and
+DA2's peak-month numbers should be treated as unverified pending Cell
+0b's duplicate-basin check** -- some rows exceed the physically valid
+100% ceiling, the same issue that also appeared in DA3 in an earlier
+pass. This is not just a DA1/DA3 quirk; it needs to be traced (nested
+basin duplication is the leading hypothesis) and resolved before any
+peak-month number is cited in the paper.
+
+--- cell 28 ---
+WA5 has no monitored streamflow at all in the CAMELS dataset -- hence the blank panel.
+
+--- cell 29 ---
+## Section 2c: Pre- vs. post-2010 comparison (calendar), annual + JFM
+
+Fractions are the mean of each year's own ratio (glacier runoff / streamflow), lag-corrected, matching Sections 2a and 3a. `period_frac` is also used by the maps below.
+
+--- cell 31 ---
+**Maps.** The next three cells draw the Chile maps (Section 2a with pie pullouts, the 3-panel version, and the megadrought-only map). They depend on each other and on the cells above, so run them in order.
+
+--- cell 34 ---
+# SECTION 3 -- Q3: Relative importance over time & with drought
+
+**(Two map variants from the original notebook -- a 3-panel Annual/JFM-
+drought/JFM-full map, and a standalone JFM-drought-only map -- are
+omitted here since they're visually redundant with Section 2a's map
+above. Can be added back on request.)**
+
+--- cell 36 ---
+A majority of basins nationally show a statistically significant
+increasing trend in glacier fraction over 2000-2019 (56-62% depending on
+climate dataset), heavily concentrated in the Central Andes (DA2: 100%,
+DA3: 79%, DA1: 57%, combining to 73.3%), while OT3 and WA6 show zero
+significant basins and WA3/WA4 are weak (14%). This trend result does
+not depend on the ratio-of-means bug (it's computed correctly via
+per-year `linregress` on the ratio series already) -- treat this
+finding as solid, pending only the basin-set comparison (#4).
+
+--- cell 39 ---
+This cell defines each basin's own drought years (below the 20th
+percentile of that basin's own annual streamflow) and compares glacier
+fraction during those drought years vs. all other years -- a basin-
+relative definition, distinct from the calendar-period 2000-09/2010-19
+comparison in Section 2c. Glacier contribution is significantly higher
+during drought years in every cluster tested, 1.4-2.9x higher, strongest
+in the Central Andes and weaker but still significant in wetter
+clusters. This method already uses per-basin ratios correctly (no
+ratio-of-means issue) -- solid finding, pending the basin-set loop (#4)
+for full robustness.
+
+--- cell 42 ---
+## Section 3c: Q-decline vs. melt-change decomposition
+
+Actual baseline and drought fractions use the mean of yearly ratios. Only the counterfactual algebra (what if only Q had changed, what if only melt had changed) uses mean annual totals, which is the correct place for a volume-based construction.
+
+--- cell 47 ---
+In this national panel regression controlling for precipitation,
+temperature, PET, and seasonality, glacier runoff is a highly
+significant predictor of monthly streamflow and uniquely explains
+~31-33% of the variance the model captures -- confirming glaciers are a
+consistently meaningful driver of streamflow variability nationally,
+not just occasionally important during drought. This result does not
+depend on the ratio-of-means fix (it's a direct regression on raw
+monthly data, not a period-comparison ratio).
+
+--- cell 48 ---
+## Peak water: glacier geometry and melt evolution
+
+--- cell 51 ---
+## Open checks
+
+Short checks that still apply on the final basin set. Rerun them and decide whether they stay.
+
+--- cell 54 ---
+## Export for Alexis
+
+--- cell 56 ---
+## SUMMARY
+
+**Everything below is the written summary from the OLD run (143 nested basins, 137 after the high-fraction check, and the ratio-of-sums formula in Sections 2c and 3c). Every number must be rewritten from the new output before it is used in the paper or abstract.**
+
+--- cell 57 ---
+# SUMMARY
+
+## Status of numbers below
+
+- **Confirmed / solid:** MB decline significance, volume decline,
+  accumulation/ablation split, lag detection, Section 3a trend
+  significance, Section 3b basin-relative amplification, Section 3d
+  regression -- none of these depend on the ratio-of-means bug.
+- **Corrected in this notebook, pending re-run confirmation:** Section
+  2c's calendar comparison and Section 3c's Q-decline/melt-change split
+  now use mean-of-ratios and loop all 3 basin sets x 3 datasets (see
+  those sections above) -- re-run and update the numbers below once
+  confirmed.
+- **Pending the duplicate-basin check (Cell 0b):** DA1/DA3's peak-month
+  and JFM-calendar percentages, until confirmed basin duplication isn't
+  inflating them.
+- **Pending basin-set/dataset robustness check before finalizing:** the
+  aridity finding below (computed once, on `all_glacierized`/CR2MET
+  only, in a companion notebook -- not yet re-verified here).
+
+---
+
+### Q1: How are glaciers evolving 2000-2019?
+
+Mass balance declined significantly over the full record in 7 of 9
+clusters (weakest/absent in OT3 and WA5), most robustly in WA1 and the
+Central Andes (DA1, DA2, DA3; ~27-36S). Glacier volume declined
+significantly in EVERY cluster and every climate dataset (1.4% to 23%
+loss depending on cluster) -- this result is robust across CR2MET, ERA5,
+and CRU.
+
+**Mechanism -- reframed:** across most regions (DA2, DA3, WA1, WA2, and
+parts of WA3/WA4/WA6), the decline is primarily driven by **declining
+snowfall (accumulation), not increasing melt (ablation)**. This does
+NOT mean melt is unimportant: a glacier only loses ice when melt exceeds
+that year's snow input. When snowfall declines while melt holds roughly
+steady, the same melt energy that used to be absorbed by fresh snow
+starts eating directly into the glacier's ice reserve instead -- so the
+glacier shrinks either way, whether the proximate cause is "less snow"
+or "more melt." **DA1 is the exception and the more acute case**: there,
+84-99% of the MB decline is ablation-driven -- melt itself is
+increasing, a genuine warming/melt-rate signal layered on top of the
+ice-reserve mechanism.
+
+**Long-term warming context (add to key findings):** independent of the
+2000-2019 study period, WA1 glacier-elevation temperatures have warmed
++0.9 to +1.2C since 1960, confirmed independently across all three
+long-term climate records (CR2MET back to 1960, ERA5 to 1979, CRU to
+1901) -- i.e., this is not sensitive to climate-dataset choice. This
+provides longer-term physical context for why MB decline should be
+expected to continue and plausibly intensify, even in years without an
+active megadrought signal.
+
+### Q2: How much do glaciers contribute to streamflow?
+
+Nationally, glacier melt supplies ~7-12% of annual streamflow (dataset-
+dependent), rising in peak ablation months. **DA1 and DA2's specific
+peak-month and JFM-drought percentages are UNCONFIRMED pending the
+Cell 0b duplicate-basin check** -- several rows physically exceed 100%,
+most likely because some CAMELS gauges along the same river (e.g. Rio
+Copiapo at three separate points) share identical glacier area/melt
+totals but very different streamflow, inflating any unweighted average
+across "basins" in that cluster. Do not cite DA1/DA2 peak-month numbers
+until this is resolved.
+
+This analysis used lag-corrected monthly data throughout: DA2, WA2,
+WA3, WA4, and WA6 showed genuine ~1-month routing delays between melt
+and streamflow; WA1's apparent 5.5-month lag was confirmed to be
+seasonal aliasing (true lag = 0) once deseasonalized.
+
+### Q3: How is glacier importance changing over time and with drought?
+
+Glacier fraction shows a significant increasing trend in a majority of
+basins nationally (56-62%), concentrated almost entirely in the Central
+Andes and WA1 -- this finding is solid, independent of the ratio-of-
+means issue. Glacier contribution is 1.4-2.9x higher during each
+basin's own drought years than non-drought years (Section 3b,
+basin-relative definition) -- also solid.
+
+**The specific Q-decline vs. melt-change split (previously reported as
+~95% Q-decline / ~3% melt-change) used a formula inconsistent with the
+rest of this notebook and has been corrected above (Section 3c),
+looped across all 3 basin sets x 3 datasets.** Update this paragraph
+with the corrected split once confirmed -- based on the same fix
+applied and verified in a companion notebook, expect the corrected
+Q-decline share to land closer to ~55-60%, not ~95%, meaning melt change
+plays a somewhat larger (though likely still secondary) role in drought
+amplification than originally reported.
+
+### Aridity (pending basin-set/dataset verification before finalizing)
+
+A companion analysis found glacier fraction and drought amplification
+both increase with basin aridity (PET/P), with hyper-arid basins
+receiving a median ~73% of February streamflow from glacier melt. This
+is a striking, policy-relevant number, but **has only been computed
+once, on one basin set (`all_glacierized`) and one dataset (CR2MET)** --
+given the duplicate-basin issue found in this notebook, this should be
+re-verified across all 3 basin sets x 3 datasets before being reported
+as a confirmed finding.
+
+### Climate dataset choice
+
+ERA5 estimates the highest glacier melt volumes and streamflow
+contribution of the three datasets; CRU the lowest. This spread is
+explained by precipitation, not temperature -- the three datasets
+disagree about snowfall input by nearly the same margin they disagree
+about total melt (67.6 vs. 66.9 km3/yr nationally), because OGGM's
+calibration forces every dataset to hit the same geodetic MB target, so
+more simulated snowfall mechanically requires more simulated melt.
+Despite this, all three datasets agree closely on relative glacier
+volume loss and largely agree on which clusters show significant
+drought-related change -- dataset choice affects absolute magnitudes
+more than the overall spatial/temporal pattern.
+
+---
+
+## Open items before this notebook's numbers are finalized
+
+1. Run Cell 0b's duplicate-basin check on `all_glacierized` specifically
+   (where DA1/DA3's >100% values were found) and confirm whether nested/
+   duplicate CAMELS gauges are the cause.
+2. If duplicates are confirmed, decide (with the team) whether to
+   exclude duplicate gauges, switch the default basin set to
+   `grouped_main`/`leaf_only`, or both.
+3. Re-run Sections 2c and 3c (already corrected + looped above) and
+   update the Q2/Q3 paragraphs above with the confirmed numbers.
+4. Re-verify the aridity finding across all 3 basin sets x 3 datasets in
+   whichever notebook currently owns that analysis, using the same
+   `find_duplicate_basins()` check before trusting cluster-level
+   aggregates.
+5. Consider adding the `basin_hierarchy_utils.get_basin_set()` /
+   `find_duplicate_basins()` shared functions (agreed separately) to
+   avoid re-solving basin-set loading and duplicate-detection
+   independently in every notebook.
